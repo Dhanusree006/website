@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AS Cashew Premium — premium cashews delivered to your home." />
+  <title>AS Cashew Premium | Fresh Cashews</title>
+  <style>
+    :root{
+      --cream:#fff7fa; --cream2:#fce8ef; --green:#9b4f68; --green2:#b96882;
+      --gold:#c77991; --dark:#34232a; --muted:#75636a; --white:#fff;
+      --shadow:0 18px 50px rgba(155,79,104,.14);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--dark);background:var(--cream)}
+    a{text-decoration:none;color:inherit}
+    button,input,textarea,select{font:inherit}
+    .container{width:min(1180px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,225,234,.92);backdrop-filter:blur(14px);border-bottom:1px solid #f1cbd8}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.4px;color:var(--green);font-size:1.18rem}
+    .brand-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f5a8bd,#c76c88);color:#fff;font-size:22px;box-shadow:0 8px 20px rgba(199,108,136,.25)}
+    nav .links{display:flex;gap:24px;font-weight:700;color:#6d4b58}
+    nav .links a:hover{color:var(--green2)}
+    .cart-btn{border:0;background:var(--green);color:#fff;padding:11px 16px;border-radius:999px;font-weight:800;cursor:pointer}
+    .hero{padding:64px 0 48px;background:
+      radial-gradient(circle at 85% 20%,rgba(245,168,189,.32),transparent 30%),
+      radial-gradient(circle at 10% 40%,rgba(201,119,145,.14),transparent 30%),
+      linear-gradient(180deg,#fff7fa,#fce8ef)}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;padding:8px 13px;border-radius:999px;background:#ffe3ec;color:var(--green);font-weight:800;font-size:.86rem}
+    h1{font-family:Georgia,serif;font-size:clamp(2.8rem,6vw,5.6rem);line-height:.95;margin:18px 0;color:var(--green);letter-spacing:-3px}
+    .hero p{font-size:1.12rem;line-height:1.75;color:#5c665e;max-width:650px}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 20px;font-weight:900;cursor:pointer}
+    .btn-primary{background:var(--green);color:#fff;box-shadow:0 12px 25px rgba(155,79,104,.24)}
+    .btn-secondary{background:#fff;border:1px solid #edc5d3;color:var(--green)}
+    .hero-video{position:relative;border-radius:32px;overflow:hidden;box-shadow:var(--shadow);border:8px solid rgba(255,255,255,.65);background:#162219}
+    .hero-video video{display:block;width:100%;height:520px;object-fit:cover}
+    section{padding:78px 0}
+    .section-head{text-align:center;max-width:720px;margin:0 auto 36px}
+    .section-head h2{font-family:Georgia,serif;font-size:2.6rem;color:var(--green);margin:0 0 10px}
+    .section-head p{color:var(--muted);line-height:1.7}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+    .card{background:#fff;border:1px solid #f1d5df;border-radius:var(--radius);overflow:hidden;box-shadow:0 10px 35px rgba(155,79,104,.08);display:flex;flex-direction:column}
+    .card-img{height:220px;width:100%;object-fit:cover;background:#fce8ef}
+    .card-body{padding:19px;display:flex;flex-direction:column;flex:1}
+    .tag{font-size:.76rem;text-transform:uppercase;letter-spacing:1.2px;font-weight:900;color:var(--gold)}
+    .card h3{margin:6px 0 4px;font-family:Georgia,serif;color:var(--green);font-size:1.45rem}
+    .price{font-size:1.2rem;font-weight:900;margin:0 0 14px}
+    .price span{font-size:.84rem;color:var(--muted);font-weight:600}
+    .qty{display:flex;align-items:center;gap:8px;margin-top:auto}
+    .qty input{width:76px;padding:10px;border:1px solid #ddcfb3;border-radius:12px}
+    .add{flex:1;border:0;background:#ffe3ec;color:var(--green);padding:11px;border-radius:12px;font-weight:900;cursor:pointer}
+    .add:hover{background:#f8cbd9}
+    .about{background:#9b4f68;color:#fff}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+    .about h2{font-family:Georgia,serif;font-size:3rem;margin:0 0 14px}
+    .about p{color:#dce7dc;line-height:1.8}
+    .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+    .benefit{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:18px;border-radius:18px}
+    .benefit b{display:block;margin-bottom:5px}
+    .order-box,.review-box{background:#fff;border:1px solid #f1d5df;border-radius:28px;padding:28px;box-shadow:var(--shadow)}
+    .order-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    label{font-weight:800;font-size:.88rem;color:#475249}
+    label.full{grid-column:1/-1}
+    input,textarea,select{width:100%;margin-top:7px;padding:13px 14px;border:1px solid #edc5d3;border-radius:13px;background:#fffafd;outline:none}
+    textarea{min-height:95px;resize:vertical}
+    input:focus,textarea:focus,select:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(55,107,72,.1)}
+    .cart-summary{background:#fff0f5;border-radius:20px;padding:20px}
+    .cart-summary h3{margin-top:0;color:var(--green)}
+    .cart-line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e4d8bf}
+    .cart-line small{color:var(--muted)}
+    .total{display:flex;justify-content:space-between;font-size:1.15rem;font-weight:900;padding-top:16px}
+    .empty{color:var(--muted);line-height:1.6}
+    .reviews{background:#fcecf2}
+    .review-form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .review-form .full{grid-column:1/-1}
+    .stars{display:flex;gap:5px;margin-top:8px}
+    .star{font-size:28px;border:0;background:none;cursor:pointer;color:#c8bda7;padding:0}
+    .star.active{color:#d59a28}
+    .review-list{display:grid;gap:14px;margin-top:28px}
+    .review{background:#fff;border:1px solid #f1d5df;padding:18px;border-radius:18px}
+    .review-top{display:flex;justify-content:space-between;gap:10px}
+    .review-stars{color:#d59a28}
+    footer{background:#442b35;color:#f9dfe8;padding:32px 0}
+    .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+    .whatsapp{position:fixed;right:20px;bottom:20px;z-index:30;background:#1e9b50;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:28px;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;padding:20px;align-items:center;justify-content:center}
+    .modal.show{display:flex}
+    .modal-box{background:#fffaf0;border-radius:26px;width:min(720px,100%);max-height:90vh;overflow:auto;padding:26px}
+    .modal-head{display:flex;justify-content:space-between;align-items:center}
+    .close{border:0;background:#eee4cf;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:20px}
+    .notice{font-size:.86rem;color:#667067;background:#edf4ea;padding:12px;border-radius:12px;margin-top:12px;line-height:1.5}
+    @media(max-width:980px){.products{grid-template-columns:repeat(2,1fr)}.hero-grid,.about-grid,.order-layout{grid-template-columns:1fr}.hero-video video{height:420px}}
+    @media(max-width:640px){nav .links{display:none}.products{grid-template-columns:1fr}.form-grid,.review-form{grid-template-columns:1fr}.hero{padding-top:40px}h1{letter-spacing:-2px}.section-head h2{font-size:2.1rem}.hero-video video{height:320px}.benefits{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="#home"><span class="brand-mark">🥜</span>AS Cashew Premium</a>
+      <div class="links">
+        <a href="#products">Products</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#order">Order</a>
+      </div>
+      <button class="cart-btn" onclick="openCart()">Cart <span id="cartCount">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">✦ Premium quality • Home delivery</span>
+      <h1>Pure crunch.<br>Premium Cashew.</h1>
+      <p>Welcome to AS Cashew Premium — carefully selected cashews in multiple grades, packed for freshness and delivered to your home.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#products">Shop Cashews →</a>
+        <a class="btn btn-secondary" href="https://wa.me/917013446105" target="_blank" rel="noopener">WhatsApp Us</a>
+      </div>
+    </div>
+    <div class="hero-video">
+      <video controls autoplay muted loop playsinline poster="assets/w180.jpg">
+        <source src="assets/cashew-video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="container">
+    <div class="section-head">
+      <h2>Choose your grade</h2>
+      <p>Pick your favourite cashew grade, choose the quantity, add it to your cart, and send the order directly to AS Cashew Premium on WhatsApp.</p>
+    </div>
+    <div class="products" id="productGrid"></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div>
+      <span class="eyebrow">AS Cashew Premium</span>
+      <h2>Simple, fresh & made to share.</h2>
+      <p>From premium whole kernels to smaller pieces and LWP, our range gives you a choice for every snack, sweet, recipe and occasion.</p>
+      <div class="benefits">
+        <div class="benefit"><b>🌿 Premium selection</b><span>Grade-wise choice for every budget.</span></div>
+        <div class="benefit"><b>📦 Home delivery</b><span>Order online and send your details instantly.</span></div>
+        <div class="benefit"><b>💬 WhatsApp support</b><span>Easy direct communication with the store.</span></div>
+      </div>
+    </div>
+    <div class="order-box">
+      <h3 style="margin-top:0;color:var(--green)">Need help choosing?</h3>
+      <p style="line-height:1.7;color:var(--muted)">Message us on WhatsApp for grade availability, quantity questions or order support.</p>
+      <a class="btn btn-primary" href="https://wa.me/917013446105" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <p style="font-weight:800;margin-bottom:0">📞 +91 70134 46105</p>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="container">
+    <div class="section-head">
+      <h2>Place your order</h2>
+      <p>Your cart is converted into a WhatsApp order message. Fill in your delivery details and tap “Send Order on WhatsApp”.</p>
+    </div>
+    <div class="order-box order-layout">
+      <div>
+        <div class="form-grid">
+          <label>Full name<input id="customerName" placeholder="Your name" required></label>
+          <label>Mobile number<input id="customerPhone" placeholder="+91..." required></label>
+          <label class="full">Delivery address<textarea id="customerAddress" placeholder="House / street / area / city / PIN code" required></textarea></label>
+          <label>Preferred delivery note<input id="deliveryNote" placeholder="Optional"></label>
+          <label>Payment preference
+            <select id="payment"><option>Cash / payment on confirmation</option><option>UPI (confirm on WhatsApp)</option></select>
+          </label>
+        </div>
+        <div class="notice">WhatsApp ordering opens your WhatsApp app with the order details filled in. You must press <b>Send</b> in WhatsApp to submit the order.</div>
+      </div>
+      <div class="cart-summary">
+        <h3>Your cart</h3>
+        <div id="cartItems"><p class="empty">Your cart is empty. Add a cashew product above.</p></div>
+        <div class="total"><span>Total</span><span id="cartTotal">₹0</span></div>
+        <button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="sendOrder()">Send Order on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <h2>Customer ratings & reviews</h2>
+      <p>Tell us what you think about your AS Cashew Premium order.</p>
+    </div>
+    <div class="review-box">
+      <div class="review-form">
+        <label>Name<input id="reviewName" placeholder="Your name"></label>
+        <label>Product
+          <select id="reviewProduct"></select>
+        </label>
+        <label class="full">Rating
+          <div class="stars" id="stars"></div>
+        </label>
+        <label class="full">Comment<textarea id="reviewComment" placeholder="How was the product?"></textarea></label>
+        <div class="full"><button class="btn btn-primary" onclick="submitReview()">Post Review</button></div>
+      </div>
+      <div id="reviewList" class="review-list"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<a class="whatsapp" href="https://wa.me/917013446105" target="_blank" rel="noopener" aria-label="WhatsApp">◔</a>
+
+<div class="modal" id="cartModal">
+  <div class="modal-box">
+    <div class="modal-head"><h2 style="font-family:Georgia,serif;color:var(--green)">Your Cart</h2><button class="close" onclick="closeCart()">×</button></div>
+    <div id="modalCart"></div>
+    <button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="closeCart();document.querySelector('#order').scrollIntoView()">Continue to Order</button>
+  </div>
+</div>
+
+<footer>
+  <div class="container footer-row">
+    <div><strong>🥜 AS Cashew Premium</strong><br><small>Premium cashews • Home delivery</small></div>
+    <div>WhatsApp: +91 70134 46105</div>
+  </div>
+</footer>
+
+<script>
+const WHATSAPP_NUMBER = "917013446105";
+const products = [
+  {name:"W180", price:1060, image:"assets/w180.jpg", type:"Premium Whole"},
+  {name:"W210", price:920, image:"assets/w210.jpg", type:"Whole Cashew"},
+  {name:"W240", price:880, image:"assets/w240.jpg", type:"Whole Cashew"},
+  {name:"W320", price:840, image:"assets/w320.jpg", type:"Popular Grade"},
+  {name:"4 Pieces", price:780, image:"assets/four-pieces.jpg", type:"Cashew Pieces"},
+  {name:"8 Pieces", price:720, image:"assets/eight-pieces.jpg", type:"Cashew Pieces"},
+  {name:"LWP", price:640, image:"assets/lwp.jpg", type:"Small Pieces"},
+  {name:"BB Nooka", price:540, image:"assets/bb-nooka.jpg", type:"Cashew Pieces"}
+];
+
+let cart = JSON.parse(localStorage.getItem("asCashewCart") || "[]");
+let selectedRating = 0;
+
+function money(n){return "₹" + Number(n).toLocaleString("en-IN");}
+
+function renderProducts(){
+  const grid = document.getElementById("productGrid");
+  grid.innerHTML = products.map((p,i)=>`
+    <article class="card">
+      <img class="card-img" src="${p.image}" alt="${p.name} cashews" loading="lazy">
+      <div class="card-body">
+        <div class="tag">${p.type}</div>
+        <h3>${p.name}</h3>
+        <p class="price">${money(p.price)} <span>/ kg</span></p>
+        <div class="qty">
+          <input id="qty-${i}" type="number" min="0.25" step="0.25" value="1" aria-label="Quantity in kg">
+          <button class="add" onclick="addToCart(${i})">Add to cart</button>
+        </div>
+      </div>
+    </article>`).join("");
+}
+
+function addToCart(index){
+  const qty = Math.max(.25, Number(document.getElementById("qty-"+index).value) || 1);
+  const p = products[index];
+  const existing = cart.find(x=>x.name===p.name);
+  if(existing) existing.qty += qty; else cart.push({name:p.name,price:p.price,qty});
+  saveCart(); renderCart();
+  document.getElementById("cartCount").textContent = cart.reduce((s,x)=>s+x.qty,0);
+}
+
+function removeItem(name){
+  cart = cart.filter(x=>x.name!==name);
+  saveCart(); renderCart();
+  document.getElementById("cartCount").textContent = cart.reduce((s,x)=>s+x.qty,0);
+}
+
+function saveCart(){localStorage.setItem("asCashewCart",JSON.stringify(cart));}
+
+function cartHTML(){
+  if(!cart.length) return '<p class="empty">Your cart is empty. Add a cashew product above.</p>';
+  return cart.map(x=>`
+    <div class="cart-line">
+      <div><b>${x.name}</b><br><small>${x.qty} kg × ${money(x.price)}/kg</small></div>
+      <div><b>${money(x.qty*x.price)}</b><br><button onclick="removeItem('${x.name}')" style="border:0;background:none;color:#a14b3b;cursor:pointer">Remove</button></div>
+    </div>`).join("");
+}
+
+function renderCart(){
+  document.getElementById("cartItems").innerHTML = cartHTML();
+  document.getElementById("modalCart").innerHTML = cartHTML();
+  const total = cart.reduce((s,x)=>s+x.qty*x.price,0);
+  document.getElementById("cartTotal").textContent = money(total);
+  document.getElementById("cartCount").textContent = cart.reduce((s,x)=>s+x.qty,0);
+}
+
+function openCart(){document.getElementById("cartModal").classList.add("show");}
+function closeCart(){document.getElementById("cartModal").classList.remove("show");}
+
+function sendOrder(){
+  if(!cart.length){alert("Please add at least one product to your cart.");return;}
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const address = document.getElementById("customerAddress").value.trim();
+  const note = document.getElementById("deliveryNote").value.trim();
+  const payment = document.getElementById("payment").value;
+  if(!name || !phone || !address){alert("Please fill in your name, mobile number and delivery address.");return;}
+  const total = cart.reduce((s,x)=>s+x.qty*x.price,0);
+  const lines = cart.map(x=>`• ${x.name} — ${x.qty} kg × ${money(x.price)} = ${money(x.qty*x.price)}`).join("\n");
+  const msg =
+`🥜 AS CASHEW PREMIUM — NEW ORDER
+
+Customer: ${name}
+Mobile: ${phone}
+Address: ${address}
+Payment: ${payment}
+${note ? "Delivery note: "+note+"\n" : ""}
+ORDER:
+${lines}
+
+TOTAL: ${money(total)}
+
+Please confirm my order and delivery details.`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+
+function initReviews(){
+  const select=document.getElementById("reviewProduct");
+  select.innerHTML=products.map(p=>`<option>${p.name}</option>`).join("");
+  const stars=document.getElementById("stars");
+  stars.innerHTML=[1,2,3,4,5].map(n=>`<button class="star" onclick="setRating(${n})" aria-label="${n} stars">★</button>`).join("");
+  renderReviews();
+}
+function setRating(n){
+  selectedRating=n;
+  document.querySelectorAll(".star").forEach((s,i)=>s.classList.toggle("active",i<n));
+}
+function submitReview(){
+  const name=document.getElementById("reviewName").value.trim();
+  const product=document.getElementById("reviewProduct").value;
+  const comment=document.getElementById("reviewComment").value.trim();
+  if(!name || !selectedRating || !comment){alert("Please enter your name, rating and comment.");return;}
+  const reviews=JSON.parse(localStorage.getItem("asCashewReviews")||"[]");
+  reviews.unshift({name,product,rating:selectedRating,comment,date:new Date().toLocaleDateString("en-IN")});
+  localStorage.setItem("asCashewReviews",JSON.stringify(reviews));
+  document.getElementById("reviewName").value="";
+  document.getElementById("reviewComment").value="";
+  setRating(0); renderReviews();
+}
+function renderReviews(){
+  const reviews=JSON.parse(localStorage.getItem("asCashewReviews")||"[]");
+  const el=document.getElementById("reviewList");
+  el.innerHTML=reviews.length ? reviews.map(r=>`
+    <div class="review">
+      <div class="review-top"><b>${escapeHTML(r.name)}</b><span class="review-stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span></div>
+      <small style="color:var(--muted)">${escapeHTML(r.product)} • ${escapeHTML(r.date)}</small>
+      <p style="line-height:1.6;margin-bottom:0">${escapeHTML(r.comment)}</p>
+    </div>`).join("") : '<p class="empty">No reviews yet. Be the first customer to share your experience.</p>';
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
+
+renderProducts(); renderCart(); initReviews();
+</script>
+</body>
+</html>
